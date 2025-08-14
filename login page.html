@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Secret Page Login 💌</title>
+    <style>
+        /* Dark Modern Theme */
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 80px auto;
+            padding: 30px;
+            background-color: #1e1e1e;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        h1, h2, h3 {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #b0b0b0;
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            background-color: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #6200ee;
+            background-color: #2f2f2f;
+        }
+
+        button {
+            background-color: #6200ee;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #7a35f7;
+        }
+
+        a {
+            color: #bb86fc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+        .error {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #ffe6e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💖 Welcome 💖</h1>
+        <p>Please enter your name to continue:</p>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <br>
+        <button onclick="checkName()">Enter</button>
+        <div class="error" id="errorMsg"></div>
+    </div>
+
+    <script>
+        function checkName() {
+            const name = document.getElementById("nameInput").value.trim().toLowerCase();
+            // Hardcoded allowed names (lowercase)
+            const allowedNames = ["nisha", "pilli", "gundu"];
+            if (allowedNames.includes(name)) {
+                window.location.href = "frontend.html";
+            } else {
+                document.getElementById("errorMsg").textContent = "❌ Sorry, you are not authorised to view this.";
+            }
+        }
+    </script>
+</body>
+</html>

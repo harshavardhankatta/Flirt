@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For You ❤️</title>
+  <meta name="description" content="A tiny romantic love note that shows one sweet line at random each time you open it." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>❤️</text></svg>">
+  <style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #d1f7ff, #e6e6fa);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #333;
+    }
+    .container {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px 50px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        text-align: center;
+        max-width: 500px;
+        backdrop-filter: blur(8px);
+        animation: fadeIn 1s ease;
+    }
+    h1 {
+        font-size: 1.8rem;
+        color: #4e5d94;
+        margin-bottom: 15px;
+    }
+    .subtitle, .footer {
+        font-size: 1.1rem;
+        color: #888ca7;
+        opacity: 0.7;
+        margin-bottom: 10px;
+    }
+    .flirty-line {
+        margin: 32px 0 18px 0;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: #ff4b6e;
+        background: linear-gradient(90deg, #fff0f6 60%, #e6e6fa 100%);
+        border-radius: 10px;
+        padding: 22px 18px;
+        box-shadow: 0 2px 12px rgba(255, 120, 180, 0.08);
+        transition: background 0.3s;
+        letter-spacing: 0.01em;
+    }
+    button {
+        background: linear-gradient(135deg, #8ee3f5, #a18cd1);
+        border: none;
+        padding: 12px 28px;
+        font-size: 1.08rem;
+        border-radius: 8px;
+        color: white;
+        cursor: pointer;
+        font-weight: 500;
+        transition: transform 0.2s, background 0.3s;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 8px rgba(160, 120, 255, 0.08);
+    }
+    button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #76d1e5, #9b79d6);
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>For You ❤️</h1>
+    <div class="subtitle">Every visit reveals one little secret from my heart.</div>
+    <div class="flirty-line" id="line">Loading…</div>
+    <button onclick="refreshLine()">Click here to refresh</button>
+    <div class="footer">(Refresh to see another one)</div>
+  </div>
+  <script>
+    const LINES = [
+      "Are you made of stardust? Because my world’s brighter with you in it. ✨",
+      "If kisses were snowflakes, I’d send you a blizzard. ❄️💋",
+      "Every time I think of you, I smile… which means I basically smile all day. 😊",
+      "Are you magic? Because whenever you’re around, everything feels better. 💫",
+      "If I could rearrange the alphabet, I’d put U and I together. ❤️",
+      "Just one text from you turns my day into sunshine. ☀️",
+      "I’m not a photographer, but I can picture us forever. 📸",
+      "My heart races faster than my Wi‑Fi when you’re near. 💓📶",
+      "You’re my favorite notification. 🔔❤️",
+      "I checked the forecast: 100% chance of you and me. ☁️❤️",
+      "You’re the reason my playlist has only love songs today. 🎧",
+      "If loving you is a journey, I never want a destination. 🗺️",
+      "Tell the butterflies in my stomach to pay rent. 🦋",
+      "You + Me = the cutest math I know. ➕❤️",
+      "I don’t need coffee; your smile wakes me up. ☕✨",
+      "Where do you keep the map? I get lost in your eyes. 🗺️👀",
+      "You’re my favorite hello and hardest goodbye. 👋❤️",
+      "I wasn’t a believer in miracles… then I met you. ✨",
+      "You must be a time traveler, because moments with you fly. ⏳💞",
+      "I’d pause the world just to replay your laugh. ⏸️😂",
+      "Is your name Google? Because you’re everything I’m searching for. 🔎❤️",
+      "You’re the plot twist I always wanted. 📖",
+      "My heart has a new lock screen—your smile. 🔒😊",
+      "I’d share my fries with you… and that’s serious. 🍟💘",
+      "You’re the spark to my playlist and the skip to my step. 🎶💃",
+      "I’ve seen constellations, but your eyes outshine them all. ✨👀",
+      "I didn’t believe in perfect timing until you showed up. ⏰❤️",
+      "You’re the home I didn’t know I was looking for. 🏡",
+      "Your voice is my favorite sound check. 🎤💞",
+      "You’re the reason I count minutes like they’re petals. 🌸",
+      "Can you hold this? (It’s my hand.) 🤝",
+      "Your texts are the plot of my favorite rom‑com. 💬🎬",
+      "You make ordinary moments look like movie scenes. 🎥✨",
+      "If I had a flower for every thought of you, I’d have a garden. 🌷",
+      "You make my heart speak fluent happy. 💬😊",
+      "I found my safe place—in your smile. 🛟❤️",
+      "You’re the yes my heart keeps voting for. 🗳️💘",
+      "Your laugh is sunshine with sound. ☀️🔊",
+      "I like you more than late‑night snacks. And that’s a lot. 🌙🍫",
+      "The stars called; they’re jealous. ✨😌",
+      "You make time do that slow‑motion thing. 🎞️💗",
+      "If there’s a line for angels, you’re at the front. 😇",
+      "You had me at the first ‘hey’. 💌",
+      "I’d cross cities just to match your walk for five minutes. 🚶‍♀️🚶‍♂️",
+      "You’re the plot of my favorite daydream. 💭❤️",
+      "I’m learning astronomy just to name a star after your smile. 🌟",
+      "If hearts could type, mine would be spamming your DMs. ❤️⌨️",
+      "I’d set all my alarms to the time I met you. ⏰💖",
+      "You’re the reason my phone battery lasts—airplane mode, thinking of you. 📱💕",
+      "You make my shy look loud. 😊💥",
+      "Your kindness looks really good on you. ✨",
+      "Is your aura Bluetooth? Because I feel connected. 🔗💞",
+      "I’d share my hoodie and my playlist—with you. 🧥🎶",
+      "You are my favorite ‘what if’ turned ‘I’m sure’. ✅💘",
+      "You’re the cozy side of every blanket. 🛌💗",
+      "The moon said goodnight; I said your name. 🌙💬",
+      "You’re the soft place all my thoughts land. ☁️❤️",
+      "You’re the reason I recheck my hair before video calls. 💇‍♂️🎥",
+      "I keep your smile in my pocket like a lucky charm. 🍀😊",
+      "I’ve got 3 wishes. I used all on you. 🧞❤️",
+      "You’re my favorite view—no filter. 🖼️💖",
+      "We look good in my head. We’ll look better in real life. 📸💞",
+      "You’re proof that stars do fall—for me. 🌠",
+      "Is there a recipe for your laugh? I want seconds. 🧁😂",
+      "Your name fits perfectly next to mine. ✍️❤️",
+      "I’m bad at math, but I know we add up. ➗💘",
+      "You’re the calm to my chaos and the chaos I choose. 🌪️💗",
+      "I like you like playlists love road trips. 🚗🎵",
+      "Your eyes have their own universe; I’m still exploring. 🌌",
+      "If home had a heartbeat, it’d sound like you. 🏠💓",
+      "You turned my ‘maybe’ into a ‘never letting go’. 🤞❤️",
+      "I didn’t fall; I floated. You’re gravity. 🪐💘",
+      "You’re the reason I text with a goofy smile. 😄📱",
+      "Your energy feels like Sundays and soft pillows. 🛏️☀️",
+      "You’re my favorite chapter title. 📚💞",
+      "I want to be the reason your coffee tastes sweeter. ☕💕",
+      "Even my mirror asks about you now. 🪞😉",
+      "Your hello is a whole fireworks show. 🎆",
+      "I wore my heart out today. It’s your fault. ❤️😌",
+      "You’re the upgrade my life didn’t know it needed. ⬆️💖",
+      "I don’t chase butterflies; I text you. 🦋📲",
+      "You make the world feel like background music. 🎼💗",
+      "Hold my hand; I’ll hold the rest. 🤝❤️",
+      "You’re the lyric my heart keeps humming. 🎶💓",
+      "I’d skip naps to talk to you. That’s love. 😴❌💬",
+      "You’re my favorite plot armor against bad days. 🛡️💘",
+      "Your smile deserves its own holiday. 🎉😊",
+      "I wish autocorrect would stop changing ‘iluvu’—I meant it. 💌",
+      "You turned my walls into windows. 🪟❤️",
+      "You look like my next happy place. 📍💖",
+      "The day gets 10x better when your name pops up. 📲✨",
+      "You’re my lock screen, mentally. 🔒💞",
+      "If hearts had cameras, mine would be full of you. 📷❤️",
+      "You’re the reason I blush at my phone. 🫶📱",
+      "Push notifications? More like ‘crush notifications’. 🔔💘",
+      "I hope your day is as lovely as your soul. 🌷💗",
+      "You’re not a chapter—you’re the whole library card. 📚❤️",
+      "I keep rereading your messages like poetry. 📝💞",
+      "You + rain + a shared umbrella? My kind of math. ☔💑",
+      "If patience is love, I’ve got forever for you. ⏳💖",
+      "You make silence feel like music. 🤍🎵",
+      "You’re my favorite ‘ping’. 🔔😊",
+      "I’d learn your favorite recipe just to make you smile. 🍝💘",
+      "Your laugh is the soundtrack I want on repeat. 🔁😂",
+      "You’re the comfy hoodie to my cold mornings. 🧥❄️",
+      "You make my future feel like a warm light. 🔆💗",
+      "If stars were texts, I’d be up all night—still replying. 🌟📱",
+      "Your kindness is a language I want to be fluent in. 💬💖",
+      "You turned ‘someday’ into ‘why not today?’. 🌅❤️",
+      "I’d move playlists for you. Priority queue. 🧾🎧",
+      "The moon called—you outshine it tonight. 🌙✨",
+      "You’re the reason I believe in soft miracles. 🙏💞",
+      "If being smitten is a sport, I’m winning. 🏆❤️",
+      "You’re my favorite detour. 🚦💘",
+      "If hugs were currency, I’d be rich around you. 🤗💵",
+      "You make confetti out of ordinary minutes. 🎊⌚",
+      "I want to memorize the way you say my name. 📝💗",
+      "Your smile is my favorite spoiler: everything gets better. 😉✨",
+      "You’re the yes that makes all the no’s worth it. ✅❤️",
+      "I could spend forever in the pause between your words. ⏸️💞",
+      "You feel like a wish that learned my address. 🏡⭐",
+      "You make me want to be the softest version of myself. ☁️💖",
+      "I like how we look in sentences. We should try pictures. 📸💑",
+      "Your presence has main‑character energy. 🎬💗",
+      "You’re the smile I wear without trying. 🙂❤️",
+      "You’re the place my thoughts go to rest. 🛌💘",
+      "If loyalty had a face, it’d look like me staring at you. 👀💞",
+      "I hope today treats you like I would—gently. 🌤️💗",
+      "You’re my favorite plan A, B, and C. 🗓️❤️",
+      "If I wrote your name in the sand, the tide would keep it. 🌊💖",
+      "You’re the secret ingredient to every good day. 🥣💘",
+      "You make my heartbeat write poetry. 💓🖋️",
+      "I’d pause the sunset if you needed more time. 🌇⏸️",
+      "You’re my soft landing after long days. 🛬💞",
+      "You turned my ‘what if’ into a ‘when’. ⏰❤️",
+      "I like you more than extra fries—and that’s serious. 🍟💗",
+      "You’re the quiet miracle I keep thanking the universe for. ✨🙏",
+      "Your smile is a yes even when you don’t say a word. 😊✅",
+      "You make the ordinary feel handcrafted. 🧵❤️",
+      "If comfort had a ringtone, it’d be your laugh. 📞😂",
+      "You’re my favorite plot twist—again and again. 🔁💘",
+      "I’d learn a new language just to hear your name in it. 🌍💞",
+      "You’re the reason my future has a glow filter. 🔆💖",
+      "You make my calendar jealous—every day wants to be yours. 🗓️❤️",
+      "You’re the warm side of every pillow. 😴💗",
+      "I didn’t plan on falling; you planned the soft landing. 🪂💞",
+      "Your heart looks good on you. Keep wearing it. 💖🫶",
+      "You’re the echo my heart keeps practicing. 🔊❤️",
+      "I hope you find this when you need a smile. 😊💌",
+      "You’re my favorite superstition—and my luck. 🍀💘",
+      "If sweetness had a playlist, your laugh is track one. 🎵😊",
+      "You’re the reason my inner monologue has hearts. 🫰💗",
+      "I like us in lowercase—soft, simple, inevitable. us. 🤍",
+      "You’re my always‑on do‑not‑disturb for bad vibes. 🚫😌",
+      "I hope the sky saves its best shades for your evenings. 🌆💖",
+      "You’re the safest place I’ve never been afraid to go. 🗺️❤️",
+      "I’d pick you in every universe. ♾️💘"
+    ];
+    function chooseRandomLine(){
+      return LINES[Math.floor(Math.random() * LINES.length)];
+    }
+    function refreshLine() {
+      document.getElementById('line').textContent = chooseRandomLine();
+    }
+    // Initial load
+    refreshLine();
+  </script>
+</body>
+</html>
